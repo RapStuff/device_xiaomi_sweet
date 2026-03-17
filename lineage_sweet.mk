@@ -13,9 +13,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/sweet/device.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/voltage/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-PRODUCT_NAME := voltage_sweet
+PRODUCT_NAME := lineage_sweet
 PRODUCT_DEVICE := sweet
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MODEL := Redmi Note 10 Pro
@@ -23,22 +23,24 @@ PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-# Voltage OS CPU Flag
-VOLTAGE_CPU_SMALL_CORES := 0,1,2,3,4,5
-VOLTAGE_CPU_BIG_CORES := 6,7
+# Avium Integration for sweet
+# ---------------------------
 
-# CPU Sets configuration
-VOLTAGE_CPU_BG := 0-3
-VOLTAGE_CPU_FG := 0-7
-VOLTAGE_CPU_LIMIT_BG := 0-2
-VOLTAGE_CPU_UNLIMIT_UI := 0-7
-VOLTAGE_CPU_LIMIT_UI := 0-5
-VOLTAGE_CPU_DISPLAY := 6-7
-VOLTAGE_CPU_AUDIO := 0-4
+AVIUM_VERSION_APPEND_TIME_OF_DAY := true
 
-TARGET_BOOT_ANIMATION_RES := 1920
-TARGET_FACE_UNLOCK_SUPPORTED := false
-VOLTAGE_BUILD_TYPE := UNOFFICIAL
+AVIUM_MAINTAINER := ErOneSoul
+
+AVIUM_SETTINGS_SOC_MODEL_NAME := SM6150
+AVIUM_SETTINGS_DEVICE_CODENAME := sweet
+
+WITH_GMS := true
+
+TARGET_INCLUDE_GOOGLEIME := true
+TARGET_GOOGLEIME_OVERRIDE_IME := true
+
+AVIUM_FORCE_SET_FAKE_PROP := true
+
+TARGET_FORCE_ENABLE_BLUR := true
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sweet_global-user 13 TKQ1.221013.002 V14.0.9.0.TKFMIXM release-keys" \
