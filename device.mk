@@ -87,12 +87,5 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vndservicemanager
 
-# Device-specific settings
-PRODUCT_PACKAGES += \
-    DSPVolumeSynchronizer
-
-# Dolby
-$(call inherit-product, hardware/dolby/dolby.mk)
-
 # Call the proprietary setup
 $(call inherit-product, vendor/xiaomi/sweet/sweet-vendor.mk)
