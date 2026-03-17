@@ -13,8 +13,8 @@ $(call inherit-product-if-exists, device/xiaomi/miuicamera-sweet/device.mk)
 # API level, the device has been commercially launched on
 PRODUCT_SHIPPING_API_LEVEL := 30
 
-# Signing
--include vendor/lineage-priv/keys/keys.mk
+# Keys
+-include vendor/private/keys/keys.mk
 
 # Audio
 PRODUCT_PACKAGES += \
